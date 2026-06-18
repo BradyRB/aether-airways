@@ -1,0 +1,23 @@
+﻿# dependencies
+node_modules/
+
+# next
+.next/
+out/
+
+# logs
+*.log
+
+# env
+.env
+.env.local
+
+# cache
+.npm-cache/
+.cache/
+
+# vercel
+.vercel/
+
+# misc
+.DS_Store

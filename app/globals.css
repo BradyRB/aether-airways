@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 38% 97%;
+    --foreground: 220 10% 10%;
+    --card: 48 38% 97%;
+    --card-foreground: 220 10% 10%;
+    --popover: 48 38% 97%;
+    --popover-foreground: 220 10% 10%;
+    --primary: 220 10% 10%;
+    --primary-foreground: 48 38% 97%;
+    --secondary: 196 25% 92%;
+    --secondary-foreground: 220 10% 10%;
+    --muted: 42 30% 92%;
+    --muted-foreground: 218 8% 38%;
+    --accent: 38 43% 55%;
+    --accent-foreground: 220 10% 10%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 48 38% 97%;
+    --border: 36 24% 82%;
+    --input: 36 24% 82%;
+    --ring: 38 43% 55%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-ivory text-foreground antialiased;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    @apply bg-gold-300 text-graphite;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-500 ring-offset-2 ring-offset-ivory;
+  }
+}
+
+@layer components {
+  .aether-section {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  .aether-kicker {
+    @apply text-xs font-semibold uppercase tracking-[0.22em] text-gold-700;
+  }
+
+  .aether-display {
+    @apply font-serif text-5xl font-medium leading-[0.96] text-graphite sm:text-6xl lg:text-7xl;
+  }
+
+  .aether-copy {
+    @apply text-base leading-7 text-muted-foreground;
+  }
+
+  .image-fade::after {
+    content: "";
+    @apply pointer-events-none absolute inset-0 bg-gradient-to-t from-graphite/55 via-graphite/10 to-transparent;
+  }
+}
