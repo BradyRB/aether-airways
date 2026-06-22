@@ -20,7 +20,7 @@ export function SiteHeader() {
       >
         <Link
           href="/"
-          className="group inline-flex items-center gap-3 focus-visible:rounded-md"
+          className="group inline-flex items-center gap-3 transition-transform duration-300 ease-out hover:-translate-y-0.5 focus-visible:rounded-md"
           onClick={() => setOpen(false)}
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-gold-300 bg-white text-sm font-semibold text-gold-700 shadow-sm">
@@ -48,7 +48,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "text-sm font-medium text-muted-foreground transition hover:text-graphite focus-visible:rounded-md",
+                  "relative text-sm font-medium text-muted-foreground transition-colors duration-300 after:absolute after:-bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold-500 after:transition-transform after:duration-300 hover:text-graphite hover:after:scale-x-100 focus-visible:rounded-md",
                   active && "text-graphite"
                 )}
                 aria-current={active ? "page" : undefined}
@@ -88,7 +88,7 @@ export function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-md px-3 py-3 text-base font-medium text-graphite hover:bg-white"
+                className="rounded-md px-3 py-3 text-base font-medium text-graphite transition-all duration-300 hover:translate-x-1 hover:bg-white"
               >
                 {item.label}
               </Link>

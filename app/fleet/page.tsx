@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Plane, Wind, Zap } from "lucide-react";
 import { CtaSection } from "@/components/cta-section";
 import { GalleryGrid } from "@/components/gallery-grid";
+import { HeroReveal, Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
 import { SectionHeading } from "@/components/section-heading";
 import { fleet, fleetHeroImage, heroImage, loungeImage } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
@@ -44,7 +45,7 @@ export default function FleetPage() {
           className="object-cover opacity-45"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-graphite/20" />
-        <div className="container relative min-w-0">
+        <HeroReveal className="container relative min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
             Fleet showcase
           </p>
@@ -57,28 +58,28 @@ export default function FleetPage() {
             cleaner air, generous windows, and smoother transitions between
             sleep, work, and arrival.
           </p>
-        </div>
+        </HeroReveal>
       </section>
 
       <section className="aether-section">
         <div className="container">
-          <SectionHeading
-            eyebrow="Aircraft"
-            title="A precise fleet for extraordinary routes."
-          />
-          <div className="mt-10 grid gap-6 lg:grid-cols-3">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Aircraft"
+              title="A precise fleet for extraordinary routes."
+            />
+          </Reveal>
+          <Stagger className="mt-10 grid gap-6 lg:grid-cols-3">
             {fleet.map((aircraft) => (
-              <article
-                key={aircraft.name}
-                className="overflow-hidden rounded-lg bg-white shadow-soft"
-              >
-                <div className="relative aspect-[16/10]">
+              <StaggerItem key={aircraft.name}>
+              <article className="overflow-hidden rounded-lg bg-white shadow-soft transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-gold">
+                <div className="relative aspect-[16/10] overflow-hidden">
                   <Image
                     src={aircraft.image}
                     alt={`${aircraft.aircraft} aircraft view`}
                     fill
                     sizes="(min-width: 1024px) 33vw, 100vw"
-                    className="object-cover"
+                    className="object-cover transition duration-1000 ease-out hover:scale-[1.04]"
                   />
                 </div>
                 <div className="p-6">
@@ -103,21 +104,24 @@ export default function FleetPage() {
                   </dl>
                 </div>
               </article>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       <section className="bg-white/55 py-16 sm:py-20 lg:py-28">
         <div className="container grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-          <SectionHeading
-            eyebrow="Engineering priorities"
-            title="Designed for the sensations passengers actually remember."
-            description="The best aircraft decision is not always the loudest one. Aether chooses platforms that make long-haul travel feel quieter, cleaner, and easier to recover from."
-          />
-          <div className="grid gap-5 sm:grid-cols-3">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Engineering priorities"
+              title="Designed for the sensations passengers actually remember."
+              description="The best aircraft decision is not always the loudest one. Aether chooses platforms that make long-haul travel feel quieter, cleaner, and easier to recover from."
+            />
+          </Reveal>
+          <Stagger className="grid gap-5 sm:grid-cols-3">
             {engineeringPriorities.map((item) => (
-              <div key={item.title} className="rounded-lg border border-border bg-ivory p-5">
+              <StaggerItem key={item.title} className="rounded-lg border border-border bg-ivory p-5 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-soft">
                 <item.icon className="h-5 w-5 text-gold-700" aria-hidden="true" />
                 <h2 className="mt-4 font-serif text-2xl text-graphite">
                   {item.title}
@@ -125,16 +129,18 @@ export default function FleetPage() {
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {item.description}
                 </p>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       <section className="aether-section">
         <div className="container">
-          <SectionHeading eyebrow="Visual gallery" title="Aircraft, cabin, atmosphere." />
-          <div className="mt-10">
+          <Reveal>
+            <SectionHeading eyebrow="Visual gallery" title="Aircraft, cabin, atmosphere." />
+          </Reveal>
+          <Reveal className="mt-10" variant="scale">
             <GalleryGrid
               images={[
                 { image: fleetHeroImage, alt: "Aircraft in flight against bright sky" },
@@ -142,7 +148,7 @@ export default function FleetPage() {
                 { image: loungeImage, alt: "Premium cabin interior detail" }
               ]}
             />
-          </div>
+          </Reveal>
         </div>
       </section>
 

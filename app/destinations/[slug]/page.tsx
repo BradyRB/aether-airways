@@ -5,6 +5,7 @@ import { ArrowRight, CalendarDays, Clock } from "lucide-react";
 import { ButtonLink } from "@/components/ui/button";
 import { CtaSection } from "@/components/cta-section";
 import { GalleryGrid } from "@/components/gallery-grid";
+import { HeroReveal, Reveal, Stagger, StaggerItem } from "@/components/motion-primitives";
 import { SectionHeading } from "@/components/section-heading";
 import { destinations } from "@/lib/data";
 import { createMetadata } from "@/lib/seo";
@@ -74,7 +75,7 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/35 to-graphite/10" />
         <div className="container relative flex min-h-[72vh] items-end pb-14 pt-28">
-          <div className="max-w-4xl">
+          <HeroReveal className="max-w-4xl">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
               {destination.country}
             </p>
@@ -84,13 +85,13 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
             <p className="mt-6 max-w-2xl text-lg leading-8 text-white/80">
               {destination.longDescription}
             </p>
-          </div>
+          </HeroReveal>
         </div>
       </section>
 
       <section className="border-b border-border bg-white/60 py-8">
-        <div className="container grid gap-5 sm:grid-cols-3">
-          <div className="flex items-center gap-3">
+        <Stagger className="container grid gap-5 sm:grid-cols-3">
+          <StaggerItem className="flex items-center gap-3">
             <Clock className="h-5 w-5 text-gold-700" aria-hidden="true" />
             <div>
               <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
@@ -98,8 +99,8 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
               </p>
               <p className="font-medium text-graphite">{destination.flightTime}</p>
             </div>
-          </div>
-          <div className="flex items-center gap-3">
+          </StaggerItem>
+          <StaggerItem className="flex items-center gap-3">
             <CalendarDays className="h-5 w-5 text-gold-700" aria-hidden="true" />
             <div>
               <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
@@ -107,8 +108,8 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
               </p>
               <p className="font-medium text-graphite">{destination.season}</p>
             </div>
-          </div>
-          <div className="flex items-center gap-3">
+          </StaggerItem>
+          <StaggerItem className="flex items-center gap-3">
             <ArrowRight className="h-5 w-5 text-gold-700" aria-hidden="true" />
             <div>
               <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">
@@ -116,13 +117,13 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
               </p>
               <p className="font-medium text-graphite">Private, paced, personal</p>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </Stagger>
       </section>
 
       <section className="aether-section">
         <div className="container grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
+          <Reveal>
             <SectionHeading
               eyebrow="Overview"
               title={destination.eyebrow}
@@ -134,34 +135,33 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
             >
               Plan This Journey
             </ButtonLink>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
+          </Reveal>
+          <Stagger className="grid gap-4 sm:grid-cols-3">
             {destination.highlights.map((highlight) => (
-              <div
-                key={highlight}
-                className="rounded-lg border border-border bg-white p-5 shadow-soft"
-              >
+              <StaggerItem key={highlight} className="rounded-lg border border-border bg-white p-5 shadow-soft transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-gold">
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-700">
                   Highlight
                 </p>
                 <h2 className="mt-3 font-serif text-2xl text-graphite">
                   {highlight}
                 </h2>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       <section className="bg-white/55 py-16 sm:py-20 lg:py-28">
         <div className="container">
-          <SectionHeading
-            eyebrow="Travel experiences"
-            title="Moments selected for atmosphere, access, and memory."
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Travel experiences"
+              title="Moments selected for atmosphere, access, and memory."
+            />
+          </Reveal>
+          <Stagger className="mt-10 grid gap-6 md:grid-cols-3">
             {destination.experiences.map((experience) => (
-              <article key={experience.title} className="border-t border-border pt-6">
+              <StaggerItem key={experience.title} className="border-t border-border pt-6">
                 <experience.icon
                   className="h-6 w-6 text-gold-700"
                   aria-hidden="true"
@@ -172,33 +172,34 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {experience.description}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       <section className="aether-section">
         <div className="container">
-          <SectionHeading eyebrow="Gallery" title={`A quieter view of ${destination.name}.`} />
-          <div className="mt-10">
+          <Reveal>
+            <SectionHeading eyebrow="Gallery" title={`A quieter view of ${destination.name}.`} />
+          </Reveal>
+          <Reveal className="mt-10" variant="scale">
             <GalleryGrid images={destination.gallery} />
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="bg-white/55 py-16 sm:py-20 lg:py-28">
         <div className="container">
-          <SectionHeading
-            eyebrow="Recommended itineraries"
-            title="Two ways to arrive with intention."
-          />
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <Reveal>
+            <SectionHeading
+              eyebrow="Recommended itineraries"
+              title="Two ways to arrive with intention."
+            />
+          </Reveal>
+          <Stagger className="mt-10 grid gap-6 md:grid-cols-2">
             {destination.itineraries.map((itinerary) => (
-              <article
-                key={itinerary.title}
-                className="rounded-lg border border-border bg-ivory p-6 shadow-soft"
-              >
+              <StaggerItem key={itinerary.title} className="rounded-lg border border-border bg-ivory p-6 shadow-soft transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-gold">
                 <p className="aether-kicker">{itinerary.duration}</p>
                 <h2 className="mt-3 font-serif text-3xl text-graphite">
                   {itinerary.title}
@@ -206,9 +207,9 @@ export default async function DestinationDetailsPage({ params }: PageProps) {
                 <p className="mt-3 text-sm leading-6 text-muted-foreground">
                   {itinerary.description}
                 </p>
-              </article>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 

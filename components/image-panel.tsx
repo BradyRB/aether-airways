@@ -17,7 +17,7 @@ export function ImagePanel({
   return (
     <div
       className={cn(
-        "relative min-w-0 overflow-hidden rounded-lg bg-porcelain",
+        "group relative min-w-0 overflow-hidden rounded-lg bg-porcelain",
         className
       )}
     >
@@ -27,7 +27,7 @@ export function ImagePanel({
         fill
         priority={priority}
         sizes={sizes}
-        className="object-cover"
+        className="object-cover transition duration-1000 ease-out group-hover:scale-[1.025]"
       />
     </div>
   );

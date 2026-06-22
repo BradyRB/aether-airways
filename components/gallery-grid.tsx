@@ -10,14 +10,14 @@ export function GalleryGrid({
       {images.map((item, index) => (
         <div
           key={`${item.alt}-${index}`}
-          className="relative aspect-[4/5] overflow-hidden rounded-lg bg-porcelain sm:aspect-[3/4]"
+          className="group relative aspect-[4/5] overflow-hidden rounded-lg bg-porcelain sm:aspect-[3/4]"
         >
           <Image
             src={item.image}
             alt={item.alt}
             fill
             sizes="(min-width: 768px) 33vw, 100vw"
-            className="object-cover"
+            className="object-cover transition duration-1000 ease-out group-hover:scale-[1.035]"
           />
         </div>
       ))}

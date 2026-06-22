@@ -16,7 +16,7 @@ export function DestinationCard({
       className="group block focus-visible:rounded-lg"
       aria-label={`Explore ${destination.name}, ${destination.country}`}
     >
-      <article className="overflow-hidden rounded-lg bg-white shadow-soft">
+      <article className="overflow-hidden rounded-lg bg-white shadow-soft transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-gold">
         <div className="relative aspect-[4/5] overflow-hidden bg-porcelain sm:aspect-[5/6]">
           <Image
             src={destination.image}
@@ -24,7 +24,7 @@ export function DestinationCard({
             fill
             priority={priority}
             sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 100vw"
-            className="object-cover transition duration-700 group-hover:scale-105"
+            className="object-cover transition duration-1000 ease-out group-hover:scale-[1.055]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-graphite/60 via-transparent to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
