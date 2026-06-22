@@ -121,13 +121,11 @@ export default function HomePage() {
 
       <section className="aether-section">
         <div className="container">
-          <Reveal>
-            <SectionHeading
-              eyebrow="Featured destinations"
-              title="Global arrivals, composed like private invitations."
-              description="Each route is shaped around atmosphere: where you land, who welcomes you, and how the city opens once the door closes behind you."
-            />
-          </Reveal>
+          <SectionHeading
+            eyebrow="Featured destinations"
+            title="Global arrivals, composed like private invitations."
+            description="Each route is shaped around atmosphere: where you land, who welcomes you, and how the city opens once the door closes behind you."
+          />
           <Stagger className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {destinations.slice(0, 4).map((destination, index) => (
               <StaggerItem key={destination.slug}>
@@ -186,9 +184,9 @@ export default function HomePage() {
               title="Luxury is the absence of friction."
               description="The most memorable journeys rarely announce themselves. They unfold through timing, silence, service, and the feeling that every transition has already been considered."
             />
-            <Stagger className="mt-8 space-y-6">
+            <div className="mt-8 space-y-6">
               {serviceNotes.map((note) => (
-                <StaggerItem key={note.title} className="flex gap-4">
+                <div key={note.title} className="flex gap-4">
                   <div className="mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full bg-gold-50 text-gold-700">
                     <note.icon className="h-5 w-5" aria-hidden="true" />
                   </div>
@@ -200,9 +198,9 @@ export default function HomePage() {
                       {note.description}
                     </p>
                   </div>
-                </StaggerItem>
+                </div>
               ))}
-            </Stagger>
+            </div>
           </Reveal>
           <Reveal variant="scale">
             <ImagePanel
@@ -216,7 +214,7 @@ export default function HomePage() {
 
       <section className="bg-graphite py-16 text-ivory sm:py-20 lg:py-28">
         <div className="container">
-          <Reveal className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
+          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
                 Fleet showcase
@@ -230,7 +228,7 @@ export default function HomePage() {
               noise, generous proportions, and long-haul comfort across every
               class of service.
             </p>
-          </Reveal>
+          </div>
           <Stagger className="mt-10 grid gap-5 lg:grid-cols-3">
             {fleet.map((aircraft) => (
               <StaggerItem key={aircraft.name}>
@@ -259,13 +257,11 @@ export default function HomePage() {
       </section>
 
       <section className="aether-section">
-        <Stagger className="container grid gap-8 lg:grid-cols-2">
+        <div className="container grid gap-8 lg:grid-cols-2">
           {testimonials.map((testimonial) => (
-            <StaggerItem key={testimonial.author}>
-              <Testimonial {...testimonial} />
-            </StaggerItem>
+            <Testimonial key={testimonial.author} {...testimonial} />
           ))}
-        </Stagger>
+        </div>
       </section>
 
       <CtaSection />

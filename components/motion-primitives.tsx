@@ -1,6 +1,12 @@
 "use client";
 
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import {
+  LazyMotion,
+  domAnimation,
+  m,
+  useReducedMotion,
+  type Variants
+} from "framer-motion";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -60,15 +66,17 @@ export function Reveal({
   }
 
   return (
-    <motion.div
-      className={className}
-      variants={variant === "scale" ? scaleVariants : revealVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.22 }}
-    >
-      {children}
-    </motion.div>
+    <LazyMotion features={domAnimation}>
+      <m.div
+        className={className}
+        variants={variant === "scale" ? scaleVariants : revealVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.22 }}
+      >
+        {children}
+      </m.div>
+    </LazyMotion>
   );
 }
 
@@ -88,14 +96,16 @@ export function HeroReveal({
   }
 
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.9, delay, ease }}
-    >
-      {children}
-    </motion.div>
+    <LazyMotion features={domAnimation}>
+      <m.div
+        className={className}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.9, delay, ease }}
+      >
+        {children}
+      </m.div>
+    </LazyMotion>
   );
 }
 
@@ -113,15 +123,17 @@ export function Stagger({
   }
 
   return (
-    <motion.div
-      className={className}
-      variants={staggerVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.18 }}
-    >
-      {children}
-    </motion.div>
+    <LazyMotion features={domAnimation}>
+      <m.div
+        className={className}
+        variants={staggerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.18 }}
+      >
+        {children}
+      </m.div>
+    </LazyMotion>
   );
 }
 
@@ -139,9 +151,9 @@ export function StaggerItem({
   }
 
   return (
-    <motion.div className={className} variants={itemVariants}>
+    <m.div className={className} variants={itemVariants}>
       {children}
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -159,14 +171,15 @@ export function FloatIn({
   }
 
   return (
-    <motion.div
-      className={cn("will-change-transform", className)}
-      initial={{ opacity: 0, scale: 0.985 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 1.1, delay: 0.15, ease }}
-      whileHover={{ y: -4 }}
-    >
-      {children}
-    </motion.div>
+    <LazyMotion features={domAnimation}>
+      <m.div
+        className={cn("will-change-transform", className)}
+        initial={{ opacity: 0, scale: 0.985 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.1, delay: 0.15, ease }}
+      >
+        {children}
+      </m.div>
+    </LazyMotion>
   );
 }
